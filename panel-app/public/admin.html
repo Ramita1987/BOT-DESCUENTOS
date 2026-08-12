@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin · Panel de Beneficios</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Admin</div>
+  <div class="actions">
+    <a href="/dashboard">Volver al panel</a>
+    <a href="/logout">Salir</a>
+  </div>
+</header>
+
+<div style="max-width:900px; margin: 24px auto; padding: 0 24px;">
+  <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">
+    Activá manualmente a los usuarios que ya transfirieron su suscripción.
+  </p>
+  <table class="admin-table" id="usersTable">
+    <thead>
+      <tr><th>Email</th><th>Registrado</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody id="usersBody"></tbody>
+  </table>
+</div>
+
+<script>
+async function loadUsers(){
+  const users = await fetch('/api/admin/users').then(r => r.json());
+  const body = document.getElementById('usersBody');
+  body.innerHTML = users.map(u => `
+    <tr>
+      <td>${u.email}${u.is_admin ? ' <span class="badge active">admin</span>' : ''}</td>
+      <td>${new Date(u.created_at).toLocaleDateString('es-AR')}</td>
+      <td><span class="badge ${u.is_active_subscriber ? 'active' : 'inactive'}">${u.is_active_subscriber ? 'Activo' : 'Sin activar'}</span></td>
+      <td><button class="toggle-btn" onclick="toggle(${u.id})">${u.is_active_subscriber ? 'Desactivar' : 'Activar'}</button></td>
+    </tr>
+  `).join('');
+}
+async function toggle(id){
+  await fetch(`/api/admin/users/${id}/toggle`, { method: 'POST' });
+  loadUsers();
+}
+loadUsers();
+</script>
+</body>
+</html>

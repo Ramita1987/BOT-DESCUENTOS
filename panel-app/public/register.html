@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrarme · Panel de Beneficios</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="center-page">
+  <div class="auth-card">
+    <h1>Creá tu cuenta</h1>
+    <p class="sub">Te registrás gratis. El acceso completo se activa cuando confirmás la transferencia de la suscripción.</p>
+    <form method="POST" action="/register">
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Contraseña (mín. 6 caracteres)</label>
+      <input type="password" name="password" minlength="6" required>
+      <button class="btn" type="submit">Crear cuenta</button>
+    </form>
+    <div class="foot">¿Ya tenés cuenta? <a href="/login">Ingresar</a></div>
+  </div>
+</div>
+</body>
+</html>

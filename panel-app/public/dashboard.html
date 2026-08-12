@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Beneficios</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.daybar{ max-width: 1100px; margin: 20px auto 0; padding: 0 24px; display:flex; gap: 8px; flex-wrap: wrap; }
+.tabbar{ max-width: 1100px; margin: 22px auto 0; padding: 0 24px; display:flex; gap: 6px; }
+.tab-btn{
+  font-family:'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600;
+  background: transparent; border: none; border-bottom: 2px solid var(--border);
+  color: var(--muted); padding: 10px 4px; margin-right: 22px; cursor:pointer;
+}
+.tab-btn.active{ color: var(--text); border-bottom-color: var(--green); }
+.day-btn{
+  font-family:'IBM Plex Mono', monospace; font-size: 12px; background: var(--panel);
+  border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 4px; cursor:pointer;
+}
+.day-btn.active{ background: var(--amber); color: #0A0D10; border-color: var(--amber); font-weight: 600; }
+main{
+  max-width: 1100px; margin: 28px auto 0; padding: 0 24px 60px;
+  display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
+}
+.card{ background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 20px; display:flex; flex-direction:column; gap: 14px; }
+.card-head{ display:flex; justify-content:space-between; align-items:flex-start; }
+.wallet-name{ font-family:'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; }
+.wallet-tag{ font-family:'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+.best-pct{ font-family:'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; color: var(--green); white-space:nowrap; }
+.best-pct.empty{ color: var(--muted); font-size: 13px; font-weight: 400; }
+.benefit-row{ border-top: 1px solid var(--border); padding-top: 12px; }
+.benefit-text{ font-size: 13.5px; line-height:1.45; }
+.cap{ display:block; font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.no-data{ font-size: 13px; color: var(--muted); font-style: italic; }
+.updated{ max-width:1100px; margin: 10px auto 0; padding: 0 24px; font-family:'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Panel de Beneficios</div>
+  <div class="actions">
+    <span id="userEmail"></span>
+    <a href="/admin" id="adminLink" style="display:none;">Admin</a>
+    <a href="/logout">Salir</a>
+  </div>
+</header>
+
+<div id="paywallSlot"></div>
+<div class="updated" id="updatedAt"></div>
+<div class="tabbar" id="tabBar"></div>
+<div class="daybar" id="dayBar"></div>
+<main id="cards"></main>
+
+<script>
+const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const DAYS_SHORT = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+let benefitsData = null;
+let currentTab = "wallets";
+let selectedDay = new Date().getDay();
+
+async function init(){
+  const me = await fetch('/api/me').then(r => r.json());
+  document.getElementById('userEmail').textContent = me.email;
+  if(me.isAdmin) document.getElementById('adminLink').style.display = 'inline';
+
+  benefitsData = await fetch('/api/benefits').then(r => r.json());
+  document.getElementById('updatedAt').textContent = "Última actualización: " + benefitsData.updated_at;
+
+  if(benefitsData.locked){
+    document.getElementById('paywallSlot').innerHTML = `
+      <div class="paywall">
+        <h2>Suscripción no activa</h2>
+        <p>Estás viendo una vista de muestra. Para desbloquear todos los beneficios de todas las billeteras y apps, activá tu suscripción con una transferencia.</p>
+        <div class="transfer-box">
+          Alias: TU-ALIAS-ACA<br>
+          CBU: TU-CBU-ACA<br>
+          Titular: TU-NOMBRE-ACA
+        </div>
+        <p style="margin-top:14px;">Después de transferir, avisanos por WhatsApp/mail y activamos tu cuenta manualmente en menos de 24hs.</p>
+      </div>`;
+  }
+
+  renderTabBar();
+  renderDayBar();
+  renderCards();
+}
+
+function activeList(){ return currentTab === "wallets" ? benefitsData.wallets : benefitsData.apps; }
+
+function renderTabBar(){
+  const bar = document.getElementById("tabBar");
+  bar.innerHTML = "";
+  [{id:"wallets",label:"Billeteras virtuales"},{id:"apps",label:"Apps de consumo"}].forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (currentTab === t.id ? " active" : "");
+    btn.textContent = t.label;
+    btn.onclick = () => { currentTab = t.id; renderTabBar(); renderCards(); };
+    bar.appendChild(btn);
+  });
+}
+
+function renderDayBar(){
+  const bar = document.getElementById("dayBar");
+  bar.innerHTML = "";
+  DAYS.forEach((d,i) => {
+    const btn = document.createElement("button");
+    btn.className = "day-btn" + (i === selectedDay ? " active" : "");
+    btn.textContent = DAYS_SHORT[i] + (i === new Date().getDay() ? " · hoy" : "");
+    btn.onclick = () => { selectedDay = i; renderDayBar(); renderCards(); };
+    bar.appendChild(btn);
+  });
+}
+
+function bestPctForDay(wallet, dayIdx){
+  const active = wallet.benefits.filter(b => b.days.includes(-1) || b.days.includes(dayIdx));
+  const pcts = active.map(b => b.pct).filter(p => p !== null && p !== undefined);
+  return pcts.length ? Math.max(...pcts) : null;
+}
+
+function renderCards(){
+  const container = document.getElementById("cards");
+  container.innerHTML = "";
+  for(const wallet of activeList()){
+    const card = document.createElement("div");
+    card.className = "card";
+    const active = wallet.benefits.filter(b => b.days.includes(-1) || b.days.includes(selectedDay));
+    const best = bestPctForDay(wallet, selectedDay);
+    card.innerHTML = `
+      <div class="card-head">
+        <div>
+          <div class="wallet-name">${wallet.name}</div>
+          <div class="wallet-tag">${wallet.tag}</div>
+        </div>
+        <div class="best-pct ${best===null?'empty':''}">${best!==null ? best+'%' : 'sin dato'}</div>
+      </div>
+      ${active.length === 0
+        ? `<div class="no-data">Sin beneficios relevados para ${DAYS[selectedDay]}.</div>`
+        : active.map(b => `<div class="benefit-row"><div class="benefit-text">${b.text}<span class="cap">${b.cap}</span></div></div>`).join('')
+      }
+    `;
+    container.appendChild(card);
+  }
+}
+
+init();
+</script>
+</body>
+</html>

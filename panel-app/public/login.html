@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingresar · Panel de Beneficios</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="center-page">
+  <div class="auth-card">
+    <h1>Panel de Beneficios</h1>
+    <p class="sub">Ingresá con tu cuenta para ver los descuentos del día.</p>
+    <form method="POST" action="/login">
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <label>Contraseña</label>
+      <input type="password" name="password" required>
+      <button class="btn" type="submit">Ingresar</button>
+    </form>
+    <div class="foot">¿No tenés cuenta? <a href="/register">Registrate</a></div>
+  </div>
+</div>
+</body>
+</html>

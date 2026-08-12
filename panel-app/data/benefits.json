@@ -1,0 +1,115 @@
+{
+  "updated_at": "2026-08-10",
+  "wallets": [
+    {
+      "id": "mp", "name": "Mercado Pago", "tag": "FINTECH · MÁS USADA",
+      "benefits": [
+        { "id": "mp1", "days": [-1], "text": "Mercado Libre Supermercado: <b>35% OFF</b> pagando con Mercado Pago.", "cap": "Verificar tope vigente en la app", "pct": 35 },
+        { "id": "mp2", "days": [0,6], "text": "Diarco: <b>15% OFF</b> con QR Mercado Pago (excluye MODO).", "cap": "Sin tope · compra mín. $35.000-$100.000 · sáb y dom", "pct": 15 },
+        { "id": "mp3", "days": [6,0], "text": "Gastronomía: <b>30% OFF</b> en bares y restaurantes adheridos, sáb y dom.", "cap": "Tope $5.000/semana", "pct": 30 },
+        { "id": "mp4", "days": [-1], "text": "Ferias y mercados: <b>40% OFF</b> todos los días.", "cap": "Tope $6.000/semana por persona", "pct": 40 },
+        { "id": "mp5", "days": [-1], "text": "Universidades: <b>40% OFF</b> para estudiantes y docentes.", "cap": "Tope $4.000/semana", "pct": 40 },
+        { "id": "mp6", "days": [3], "text": "Farmacity: <b>30% OFF</b> los miércoles (app o web).", "cap": "Compra mín. $30.000 · tope $10.000/mes", "pct": 30 },
+        { "id": "mp7", "days": [-1], "text": "Farmacias (Farmacity, Pigmento, Las Margaritas): hasta <b>20% OFF</b>.", "cap": "Tope $20.000", "pct": 20 },
+        { "id": "mp8", "days": [5], "text": "McDonald's: <b>30% OFF</b> los viernes con tarjeta prepaga/crédito MP.", "cap": "Tope $4.000/mes", "pct": 30 },
+        { "id": "mp9", "days": [-1], "text": "Indumentaria y calzado: hasta <b>20% OFF</b>.", "cap": "Tope $20.000", "pct": 20 },
+        { "id": "mp10", "days": [1,2], "text": "Cines: <b>2x1</b> en Cinemark lunes y martes.", "cap": "Pagando con Mercado Pago", "pct": null },
+        { "id": "mp11", "days": [5,6,0], "text": "Kioscos Open25: <b>40% reintegro</b> vie/sáb/dom sin contacto.", "cap": "Tope $4.000/día", "pct": 40 },
+        { "id": "mp12", "days": [-1], "text": "Jóvenes 13-17: reintegro en SUBE y recargas de celular.", "cap": "Hasta $3.000/mes", "pct": null }
+      ]
+    },
+    {
+      "id": "dni", "name": "Cuenta DNI", "tag": "BANCO PROVINCIA",
+      "benefits": [
+        { "id": "dni1", "days": [1], "text": "Supermercados <b>Día</b>: 20% OFF.", "cap": "Tope $8.000/semana · compra mín. $20.000", "pct": 20 },
+        { "id": "dni2", "days": [2], "text": "<b>Nini Mayorista</b>: 15% OFF.", "cap": "Tope $20.000/semana", "pct": 15 },
+        { "id": "dni3", "days": [3], "text": "<b>Carrefour</b>: 10% OFF · <b>Toledo</b>: 20% OFF.", "cap": "Carrefour sin tope", "pct": 20 },
+        { "id": "dni4", "days": [4,5,6], "text": "<b>Chango Más</b>: 15% OFF.", "cap": "Sin tope · jue a sáb", "pct": 15 },
+        { "id": "dni5", "days": [-1], "text": "Veterinarias y pet shops: <b>40% OFF</b>.", "cap": "Tope $4.000/semana", "pct": 40 }
+      ]
+    },
+    {
+      "id": "bru", "name": "Brubank", "tag": "BANCO 100% DIGITAL",
+      "benefits": [
+        { "id": "bru1", "days": [-1], "text": "Axion Energy Ultra: hasta <b>30% OFF</b> combustible.", "cap": "Tope $6.000/compra, $30.000/mes", "pct": 30 },
+        { "id": "bru2", "days": [-1], "text": "<b>Havanna</b>: 40% OFF con débito/crédito Visa Brubank.", "cap": "Todos los días", "pct": 40 },
+        { "id": "bru3", "days": [-1], "text": "<b>Biomac</b>: 10% OFF con débito Visa Brubank.", "cap": "Todos los días", "pct": 10 }
+      ]
+    },
+    {
+      "id": "ppay", "name": "Personal Pay", "tag": "TELECOM",
+      "benefits": [
+        { "id": "ppay1", "days": [-1], "text": "Decenas de comercios adheridos (gastronomía, indumentaria).", "cap": "Ver sección Beneficios en la app", "pct": null },
+        { "id": "ppay2", "days": [6], "text": "Combustible Puma Energy: 10% reintegro extra los sábados.", "cap": "Con Visa Personal Pay", "pct": 10 }
+      ]
+    },
+    {
+      "id": "modo", "name": "MODO", "tag": "BANCOS ASOCIADOS",
+      "benefits": [
+        { "id": "modo1", "days": [-1], "text": "Combustible: hasta <b>30% OFF</b> según banco emisor vinculado.", "cap": "Depende del banco", "pct": 30 }
+      ]
+    },
+    {
+      "id": "lemon", "name": "Lemon", "tag": "CRIPTO + FIAT",
+      "benefits": []
+    }
+  ],
+  "apps": [
+    {
+      "id": "ypf", "name": "YPF", "tag": "COMBUSTIBLE",
+      "benefits": [
+        { "id": "ypf1", "days": [-1], "text": "Serviclub: <b>6% OFF</b> pagando en cuenta, 0-6hs.", "cap": "Sin tope · +3% autodespacho", "pct": 6 },
+        { "id": "ypf2", "days": [-1], "text": "Socios ACA: <b>5% OFF</b> todos los días.", "cap": "Tope $18.000/mes", "pct": 5 },
+        { "id": "ypf3", "days": [0,6], "text": "Cuenta DNI: <b>25% reintegro</b> fines de semana, tiendas Full.", "cap": "Sáb y dom", "pct": 25 },
+        { "id": "ypf4", "days": [3], "text": "Banco Macro Cartera Selecta: <b>30% OFF</b> los miércoles.", "cap": "Verificar tope", "pct": 30 },
+        { "id": "ypf5", "days": [5], "text": "Banco Nación (BNA+/MODO): <b>20% OFF</b> viernes.", "cap": "Visa/Mastercard", "pct": 20 }
+      ]
+    },
+    {
+      "id": "shell", "name": "Shell", "tag": "COMBUSTIBLE",
+      "benefits": [
+        { "id": "shell1", "days": [3], "text": "Shell Box: <b>10% OFF</b> V-Power miércoles.", "cap": "Desde app Shell Box", "pct": 10 },
+        { "id": "shell2", "days": [1,2,3,4,5], "text": "Tarjeta 365: <b>12% OFF</b> V-Power, 10% Nafta Súper.", "cap": "Lun a vie", "pct": 12 },
+        { "id": "shell3", "days": [4], "text": "Cencosud: <b>10% OFF</b> jueves + 5% extra con Cencopay.", "cap": "Acumulable", "pct": 15 },
+        { "id": "shell4", "days": [4], "text": "Banco Patagonia: hasta <b>25% OFF</b> jueves.", "cap": "Verificar tope", "pct": 25 }
+      ]
+    },
+    {
+      "id": "coto", "name": "Coto", "tag": "SUPERMERCADO",
+      "benefits": [
+        { "id": "coto1", "days": [5], "text": "<b>25% OFF</b> con QR Mercado Pago los viernes.", "cap": "Sin tope informado", "pct": 25 },
+        { "id": "coto2", "days": [6,0], "text": "<b>20% OFF</b> con QR MP sábado y domingo.", "cap": "Sin tope informado", "pct": 20 },
+        { "id": "coto3", "days": [4], "text": "Naranja X: <b>30% reintegro</b> jueves.", "cap": "Visa NFC · tope según promo", "pct": 30 }
+      ]
+    },
+    {
+      "id": "changomas", "name": "ChangoMás", "tag": "SUPERMERCADO",
+      "benefits": [
+        { "id": "cm1", "days": [2], "text": "<b>15% OFF</b> con QR MP los martes.", "cap": "Sin tope informado", "pct": 15 },
+        { "id": "cm2", "days": [1], "text": "Banco Nación (BNA+/MODO): <b>20% OFF</b> lunes.", "cap": "Mín. $75.000 · tope $25.000/mes", "pct": 20 },
+        { "id": "cm3", "days": [4,5,6], "text": "Cuenta DNI: <b>15% OFF</b> jue a sáb.", "cap": "Sin tope", "pct": 15 }
+      ]
+    },
+    {
+      "id": "dia", "name": "Día", "tag": "SUPERMERCADO",
+      "benefits": [
+        { "id": "dia1", "days": [1], "text": "Cuenta DNI: <b>20% OFF</b> lunes.", "cap": "Tope $8.000/semana", "pct": 20 },
+        { "id": "dia2", "days": [3], "text": "<b>10% OFF</b> algunos miércoles del mes.", "cap": "Sin tope", "pct": 10 },
+        { "id": "dia3", "days": [-1], "text": "3 cuotas sin interés todos los días.", "cap": "Con tarjeta de crédito", "pct": null }
+      ]
+    },
+    {
+      "id": "mcd", "name": "McDonald's", "tag": "COMIDA RÁPIDA",
+      "benefits": [
+        { "id": "mcd1", "days": [4], "text": "Naranja X: <b>30% reintegro</b> jueves.", "cap": "Visa NFC · tope $10.000/mes", "pct": 30 },
+        { "id": "mcd2", "days": [-1], "text": "MyMcDonald's Rewards: cupones semanales.", "cap": "Revisar app propia", "pct": null }
+      ]
+    },
+    {
+      "id": "mostaza", "name": "Mostaza", "tag": "COMIDA RÁPIDA",
+      "benefits": [
+        { "id": "mostaza1", "days": [-1], "text": "Delivery vía Mercado Pago, combos con precio promocional.", "cap": "Sin día fijo confirmado — revisar app", "pct": null }
+      ]
+    }
+  ]
+}
