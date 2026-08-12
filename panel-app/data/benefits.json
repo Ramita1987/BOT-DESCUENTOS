@@ -1,94 +1,186 @@
 {
   "updated_at": "2026-08-12",
+  "categories": [
+    "Gastronomía",
+    "Transporte",
+    "Compras",
+    "Farmacia",
+    "Combustible",
+    "Otros"
+  ],
   "wallets": [
     {
+      "id": "mercadopago",
       "name": "Mercado Pago",
-      "tag": "MKTPG",
+      "logo": "🟦",
+      "color": "#3483FA",
       "benefits": [
         {
-          "text": "15% en restaurantes",
-          "cap": "Máximo $500",
-          "pct": 15,
+          "title": "Descuento en restaurantes",
+          "description": "15% de reintegro",
+          "category": "Gastronomía",
+          "discount": "15%",
+          "conditions": "Tope $500",
           "days": [-1]
         },
         {
-          "text": "20% en supermercados viernes",
-          "cap": "Máximo $1000",
-          "pct": 20,
+          "title": "Supermercados viernes",
+          "description": "20% de reintegro",
+          "category": "Compras",
+          "discount": "20%",
+          "conditions": "Tope $1000",
           "days": [5]
         }
       ]
     },
     {
+      "id": "brubank",
       "name": "Brubank",
-      "tag": "BRUBK",
+      "logo": "💜",
+      "color": "#7B3FF2",
       "benefits": [
         {
-          "text": "Cuotas sin interés en compras",
-          "cap": "Hasta 12 cuotas",
-          "pct": null,
-          "days": [-1]
-        },
-        {
-          "text": "10% cashback miércoles",
-          "cap": "Máximo $200",
-          "pct": 10,
+          "title": "Farmacia Central Oeste",
+          "description": "20% de reintegro",
+          "category": "Farmacia",
+          "discount": "20%",
+          "conditions": "Tope $3.000 · Miércoles",
           "days": [3]
+        },
+        {
+          "title": "Farmalife",
+          "description": "10% de reintegro",
+          "category": "Farmacia",
+          "discount": "10%",
+          "conditions": "Tope $3.000",
+          "days": [-1]
+        },
+        {
+          "title": "Go Bar",
+          "description": "15% de reintegro",
+          "category": "Gastronomía",
+          "discount": "15%",
+          "conditions": "Tope $300.000",
+          "days": [-1]
+        },
+        {
+          "title": "Cuotas sin interés",
+          "description": "En compras",
+          "category": "Compras",
+          "discount": "0%",
+          "conditions": "Hasta 12 cuotas",
+          "days": [-1]
         }
       ]
     },
     {
-      "name": "MODO",
-      "tag": "MODO",
+      "id": "personalpay",
+      "name": "Personal Pay",
+      "logo": "🟧",
+      "color": "#FF6B35",
       "benefits": [
         {
-          "text": "25% en cines",
-          "cap": "Máximo $300",
-          "pct": 25,
+          "title": "Personal Flow - Débito",
+          "description": "10% de reintegro",
+          "category": "Transporte",
+          "discount": "10%",
+          "conditions": "Tope $750",
           "days": [-1]
         },
         {
-          "text": "12% en viajes jueves",
-          "cap": "Máximo $1500",
-          "pct": 12,
-          "days": [4]
-        }
-      ]
-    }
-  ],
-  "apps": [
-    {
-      "name": "Rappi",
-      "tag": "RPPI",
-      "benefits": [
-        {
-          "text": "20% en tu primer pedido",
-          "cap": "Código: RAPPI20",
-          "pct": 20,
+          "title": "Personal Flow - General",
+          "description": "10% de reintegro",
+          "category": "Transporte",
+          "discount": "10%",
+          "conditions": "Tope $750",
           "days": [-1]
         },
         {
-          "text": "15% martes",
-          "cap": "Sin mínimo",
-          "pct": 15,
-          "days": [2]
+          "title": "Puma Energy",
+          "description": "10% de reintegro",
+          "category": "Combustible",
+          "discount": "10%",
+          "conditions": "Tope $4.000 · Sábado",
+          "days": [6]
+        },
+        {
+          "title": "Recargas Movistar",
+          "description": "20% de reintegro",
+          "category": "Otros",
+          "discount": "20%",
+          "conditions": "Tope $2.000",
+          "days": [-1]
         }
       ]
     },
     {
-      "name": "Pedidos Ya",
-      "tag": "PDYA",
+      "id": "uala",
+      "name": "Uala",
+      "logo": "💚",
+      "color": "#00D084",
       "benefits": [
         {
-          "text": "Envío gratis jueves",
-          "cap": "Compra mínima $200",
-          "pct": null,
-          "days": [4]
+          "title": "Transporte",
+          "description": "Cashback dinámico",
+          "category": "Transporte",
+          "discount": "5-10%",
+          "conditions": "Sin tope",
+          "days": [-1]
         },
         {
-          "text": "30% en restaurantes seleccionados",
-          "cap": "Máximo $500",
-          "pct": 30,
+          "title": "Gastronomía",
+          "description": "Reintegro en restaurantes",
+          "category": "Gastronomía",
+          "discount": "8%",
+          "conditions": "Tope $500",
+          "days": [-1]
+        }
+      ]
+    },
+    {
+      "id": "cuentadni",
+      "name": "Cuenta DNI",
+      "logo": "🏦",
+      "color": "#1F509A",
+      "benefits": [
+        {
+          "title": "Gastronomía",
+          "description": "Descuento especial",
+          "category": "Gastronomía",
+          "discount": "12%",
+          "conditions": "Locales seleccionados",
+          "days": [-1]
+        },
+        {
+          "title": "Compras online",
+          "description": "Reintegro",
+          "category": "Compras",
+          "discount": "5%",
+          "conditions": "Tope $300",
+          "days": [-1]
+        }
+      ]
+    },
+    {
+      "id": "naranjax",
+      "name": "Naranja X",
+      "logo": "🟠",
+      "color": "#FF8C00",
+      "benefits": [
+        {
+          "title": "Supermercados",
+          "description": "Reintegro",
+          "category": "Compras",
+          "discount": "10%",
+          "conditions": "Tope $800",
+          "days": [-1]
+        },
+        {
+          "title": "Combustible",
+          "description": "Descuento directo",
+          "category": "Combustible",
+          "discount": "8%",
+          "conditions": "En surtidores",
           "days": [-1]
         }
       ]
